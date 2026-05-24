@@ -1,0 +1,8 @@
+# ============================================================================
+# 🏛️ PRODUCT of PJMASK EMPIRE
+# 🤖 Autonomously Forged by the Titanium Fortress (Apex Singularity)
+# ============================================================================
+
+flask==2.0.1
+requests==2.25.1
+boto3==1.18.0

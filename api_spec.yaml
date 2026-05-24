@@ -1,0 +1,126 @@
+// ============================================================================
+// 🏛️ PRODUCT of PJMASK EMPIRE
+// 🤖 Autonomously Forged by the Titanium Fortress (Apex Singularity)
+// ============================================================================
+openapi: 3.1
+info:
+  title: PJMask Empire API
+  version: 1.0.0
+  description: API specification for the PJMask Empire services
+servers:
+  - url: https://api.pjmask-empire.com/v1
+    description: Production server
+paths:
+  /user/{id}:
+    get:
+      summary: Retrieve user details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  email:
+                    type: string
+                required:
+                  - id
+                  - name
+                  - email
+  /user:
+    get:
+      description: Retrieve user details
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  email:
+                    type: string
+                required:
+                  - id
+                  - name
+                  - email
+        '404':
+          description: Not found
+  /post:
+    post:
+      description: Create a new post
+      responses:
+        '201':
+          description: Created
+        '400':
+          description: Bad Request
+        '404':
+          description: Not found
+  /put:
+    description: Update an existing post
+    responses:
+      '200':
+        description: Success
+        content:
+          application/json:
+ {}
+```
+```
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                title:
+                  type: string
+                content:
+                  type: string
+              required:
+                - id
+                - title
+                - content
+      put:
+        description: Update an existing post
+        parameters:
+          - in: path
+            name: id
+            schema:
+              type: string
+            required: true
+        responses:
+          '200':
+            description: OK
+          '400':
+            description: Bad Request
+          '404':
+            description: Not found
+components:
+  schemas:
+    UserDTO:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+      required:
+        - id
+        - name
+        - email

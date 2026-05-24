@@ -1,0 +1,97 @@
+// ============================================================================
+   // 🏛️ PRODUCT OF PJMASK EMPIRE
+   // 🤖 Autonomously Forth the Titanium Fortress (Apex Singularity)
+   // ============================================================================
+   // interface_map.json
+   {
+     "serviceInterfaces": {
+       "userManagement": {
+         "version": "1.0.0",
+         "endpoints": {
+           "getUser": {
+             "description": "Retrieve user details",
+             "request": {
+               "method": "GET",
+               "path": "/user/{id}",
+               "dto": "UserDTO"
+             },
+             "response": {
+               "200": {
+                 "description": "Success",
+                 "content": {
+                   "application/json": {
+                     "schema": {
+                       "type": "object",
+                       "properties": {
+                         "id": { "type": "string" },
+                         "name": { "type": "string" }
+                       }
+                     }
+                   }
+                 }
+               }
+             }
+           }
+         },
+         "schemas": {
+           "UserDTO": {
+             "type": "object",
+             "properties": {
+               "getUser": {
+                 "id": { "type": "string" },
+                 "name": { "type": "string" },
+                 "email": { "type": "string" }
+               },
+               "required": ["id", "name", "email"]
+             }
+           }
+         },
+         "responses": {
+           "201": {
+             "description": "Created"
+           },
+           "404": {
+             "description": "Not found"
+           }
+         }
+       },
+       "postManagement": {
+         "version": "1.0.0",
+         "endpoints": {
+           "createPost": {
+             "method": "POST",
+             "path": "/post"
+           },
+           "get": {
+             "method": "GET",
+             "path": "/post/{id}"
+           }
+         },
+         "put": {
+           "method": "PUT",
+           "path": "/post/{id}",
+           "parameters": [
+             {
+               "in": "path",
+               "name": "id",
+               "schema": {
+                 "type": "string"
+               },
+               "required": true
+             }
+           ],
+           "responses": {
+             "200": {
+               "description": "OK"
+             },
+             "400": {
+               "description": "Bad Request"
+             },
+             "404": {
+               "description": "Not found"
+             }
+           }
+         }
+       }
+     }
+   }

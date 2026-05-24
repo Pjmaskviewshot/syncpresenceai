@@ -1,0 +1,106 @@
+# -------------------------------
+# Observability Stack Configuration
+# -------------------------------
+
+# Loki Log Aggregation
+loki:
+  enabled: true
+  persistence:
+    enabled: true
+    access_key: 
+    secret_key: 
+  config:
+    table_manager:
+      retention_period: 336h
+      retention_type: s3
+      s3:
+        endpoint: s3.us-east-1.amazonaws.com
+        region: us-east-1
+        bucket_name: pjmask-logs-bucket
+        path: /loki
+        sse:
+          type: S3
+        sse_kms_key_id: 
+
+# -------------------------------
+# Prometheus Rules
+# -------------------------------
+prometheus:
+  enabled: true
+  config:
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+    rule_files:
+      - "rules/*.rules"
+    scrape_configs:
+      - job_name: 'pjmask-observability'
+        static_configs:
+          - targets: ['localhost:9090']
+
+# -------------------------------
+# Grafana Dashboards
+# -------------------------------
+grafana:
+  enabled: true
+  config:
+    apiVersion: 1
+    datasources:
+      - name: Loki
+        type: loki
+        access: proxy
+        url: http://loki:3100/loki
+        isDefault: true
+    dashboards:
+      - name: "System Metrics"
+        uid: system-metrics
+        schemaVersion: 14
+        editable: false
+      - name: "API Performance"
+        uid: api-performance
+        schemaVersion: 14
+        editable: false
+      - name: "Error Tracking"
+        uid: error-tracking
+        schemaVersion: 14
+        editable: false
+    dashboard_tags:
+      - performance
+      - error_rate
+      - latency
+      - request_volume
+
+# -------------------------------
+# Jaeger Tracing
+# -------------------------------
+jaeger:
+  enabled: true
+  config:
+    collector_host: jaeger-collector.pjmask.local
+    agent_host: jaeger-agent.pjmask.local
+    port: 6831
+    sampling:
+      type: const
+      param: 1
+    reporter_log_span: false
+    endpoint: http://jaeger-collector:14268/api/traces
+
+# -------------------------------
+# Alerting Configuration
+# -------------------------------
+alerting:
+  enabled: true
+  config:
+    group_by: ['alertname']
+    group_wait: 30s
+    group_interval: 5m
+    repeat_interval: 3h
+    routes:
+      - receiver: 'pjmask_alerts'
+        match:
+          severity: critical
+    receivers:
+      - name: 'pjmask_alerts'
+        webhook_configs:
+        - url: 'https://alerts.pjmask.local/webhook'
+          send_resolved: true

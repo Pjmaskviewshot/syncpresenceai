@@ -1,0 +1,183 @@
+{
+  "project_name": "SyncPresence AI",
+  "total_steps": 22,
+  "timestamp": "2026-05-24T21:48:06.242415",
+  "steps": [
+    {
+      "step": 1,
+      "stage": "Architecture",
+      "action": "write_file",
+      "file": "interface_map.json",
+      "instruction": "Define all service interfaces, data contracts, and cross-module communication schemas. Include API versions, event types, and shared DTOs.",
+      "hierarchy": "Architecture.1"
+    },
+    {
+      "step": 2,
+      "stage": "Backend Core",
+      "action": "write_file",
+      "file": "auth_service.py",
+      "instruction": "JWT/MFA authentication service with RBAC. Handle login, refresh, token rotation, and permission resolution.",
+      "hierarchy": "Backend Core.2"
+    },
+    {
+      "step": 3,
+      "stage": "Backend Core",
+      "action": "write_file",
+      "file": "attendance_service.py",
+      "instruction": "Core attendance orchestration: session lifecycle, multi-modal verification chain, geofence validation, and trust scoring.",
+      "hierarchy": "Backend Core.3"
+    },
+    {
+      "step": 4,
+      "stage": "Backend Core",
+      "action": "write_file",
+      "file": "fraud_service.py",
+      "instruction": "AI-powered fraud detection pipeline: anomaly detection, behavioral analysis, biometric liveness, and risk classification.",
+      "hierarchy": "Backend Core.4"
+    },
+    {
+      "step": 5,
+      "stage": "Backend Core",
+      "action": "write_file",
+      "file": "sync_service.py",
+      "instruction": "Offline-first sync engine: conflict resolution, batch processing, integrity validation, and queue management.",
+      "hierarchy": "Backend Core.5"
+    },
+    {
+      "step": 6,
+      "stage": "Backend Core",
+      "action": "write_file",
+      "file": "notification_service.py",
+      "instruction": "Multi-channel notification delivery with provider fallback: push, SMS, WhatsApp, email, Telegram.",
+      "hierarchy": "Backend Core.6"
+    },
+    {
+      "step": 7,
+      "stage": "Backend Core",
+      "action": "write_file",
+      "file": "ai_assistant_service.py",
+      "instruction": "Conversational AI router with provider fallback chain (NVIDIA NIM \u2192 DeepSeek \u2192 OpenRouter \u2192 Local LLM). Context management and RAG.",
+      "hierarchy": "Backend Core.7"
+    },
+    {
+      "step": 8,
+      "stage": "Backend Core",
+      "action": "write_file",
+      "file": "realtime_service.py",
+      "instruction": "WebSocket/SSE/polling fallback chain for live attendance events. Channel subscription, heartbeat, and reconnection logic.",
+      "hierarchy": "Backend Core.8"
+    },
+    {
+      "step": 9,
+      "stage": "Backend Core",
+      "action": "write_file",
+      "file": "analytics_service.py",
+      "instruction": "Analytics aggregation: ClickHouse queries, predictive engine, report generation, and dashboard data preparation.",
+      "hierarchy": "Backend Core.9"
+    },
+    {
+      "step": 10,
+      "stage": "Database",
+      "action": "write_file",
+      "file": "schema_core.sql",
+      "instruction": "PostgreSQL core schema: institutions, users, students, lecturers, roles, biometric profiles, attendance sessions/records, fraud logs, audit trail.",
+      "hierarchy": "Database.10"
+    },
+    {
+      "step": 11,
+      "stage": "Database",
+      "action": "write_file",
+      "file": "schema_analytics.sql",
+      "instruction": "ClickHouse analytics schema: event streams, session aggregations, materialized views, and optimized query patterns.",
+      "hierarchy": "Database.11"
+    },
+    {
+      "step": 12,
+      "stage": "Frontend",
+      "action": "write_file",
+      "file": "app_shell.tsx",
+      "instruction": "Next.js 14 PWA shell: responsive layout, sidebar navigation, role-based routing, offline banner, and global state initialization.",
+      "hierarchy": "Frontend.12"
+    },
+    {
+      "step": 13,
+      "stage": "Frontend",
+      "action": "write_file",
+      "file": "checkin_flow.tsx",
+      "instruction": "Multi-modal check-in component: QR scanner, biometric capture, NFC/Bluetooth fallbacks, geofence validation, and trust score display.",
+      "hierarchy": "Frontend.13"
+    },
+    {
+      "step": 14,
+      "stage": "Frontend",
+      "action": "write_file",
+      "file": "realtime_hook.ts",
+      "instruction": "React hook for real-time attendance: Socket.io with automatic SSE/polling fallback, reconnection, and event buffering.",
+      "hierarchy": "Frontend.14"
+    },
+    {
+      "step": 15,
+      "stage": "Frontend",
+      "action": "write_file",
+      "file": "offline_engine.ts",
+      "instruction": "Offline-first sync engine: IndexedDB operations, background sync registration, conflict resolution, and queue management.",
+      "hierarchy": "Frontend.15"
+    },
+    {
+      "step": 16,
+      "stage": "Infrastructure",
+      "action": "write_file",
+      "file": "k8s_manifests.yaml",
+      "instruction": "Kubernetes deployment manifests: services, deployments, HPA, ingress, config maps, secrets, and network policies.",
+      "hierarchy": "Infrastructure.16"
+    },
+    {
+      "step": 17,
+      "stage": "Infrastructure",
+      "action": "write_file",
+      "file": "terraform_main.tf",
+      "instruction": "Terraform infrastructure: EKS cluster, RDS PostgreSQL, ElastiCache Redis, S3/MinIO, security groups, and IAM roles.",
+      "hierarchy": "Infrastructure.17"
+    },
+    {
+      "step": 18,
+      "stage": "DevOps",
+      "action": "write_file",
+      "file": "ci_cd_pipeline.yml",
+      "instruction": "GitHub Actions workflow: lint, test, build, containerize, and deploy with canary rollout to staging/production.",
+      "hierarchy": "DevOps.18"
+    },
+    {
+      "step": 19,
+      "stage": "Security",
+      "action": "write_file",
+      "file": "security_config.py",
+      "instruction": "Security middleware: encryption at rest, device fingerprinting, tamper detection, CORS, CSP, HSTS headers.",
+      "hierarchy": "Security.19"
+    },
+    {
+      "step": 20,
+      "stage": "Observability",
+      "action": "write_file",
+      "file": "observability_stack.yml",
+      "instruction": "Prometheus rules, Grafana dashboards, Loki log aggregation, Jaeger tracing, and alerting configuration.",
+      "hierarchy": "Observability.20"
+    },
+    {
+      "step": 21,
+      "stage": "Documentation",
+      "action": "write_file",
+      "file": "api_spec.yaml",
+      "instruction": "Complete OpenAPI 3.1 specification for all endpoints with schemas, examples, and security definitions.",
+      "hierarchy": "Documentation.21"
+    },
+    {
+      "step": 22,
+      "stage": "Documentation",
+      "action": "write_file",
+      "file": "README.md",
+      "instruction": "\ud83c\udfdb\ufe0f PRODUCT OF PJMASK EMPIRE - SyncPresence AI: comprehensive project overview, architecture diagrams, quick start, deployment guide, and contribution guidelines.",
+      "hierarchy": "Documentation.22"
+    }
+  ]
+}
